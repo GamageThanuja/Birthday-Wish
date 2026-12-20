@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Sewmie 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Kaushan+Script&family=Lora:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#f5c534; --gold-d:#d9a514;
+    --env:#f3f1ec; --env-shade:#e2ded6; --env-in:#d9d4ca;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;color:#fff;
+    background:radial-gradient(120% 70% at 50% 55%,#6a2a5c 0%,#3a1a3f 45%,#160d1f 100%);
+    transition:background .8s;
+  }
+  body.dark{background:#05030a}
+
+  /* ---------- tabs ---------- */
+  .tabs{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.92);
+    box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:50}
+  .tabs button{border:0;background:transparent;font:500 12px 'Poppins';color:#8a8494;
+    padding:6px 14px;border-radius:999px;cursor:pointer;transition:.25s}
+  .tabs button.on{background:var(--gold);color:#5a3d00}
+
+  /* ---------- snow ---------- */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  #snow i{position:absolute;top:-20px;color:#fff;font-style:normal;opacity:.7;
+    animation:fall linear infinite}
+  @keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg)}}
+
+  /* ---------- views ---------- */
+  .view{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:70px 20px 30px;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s}
+  .view.on{opacity:1;pointer-events:auto}
+
+  h1.script{font:400 clamp(24px,7vw,32px) 'Kaushan Script';text-align:center;margin-bottom:26px;
+    text-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .hint{font:400 13px 'Kaushan Script';letter-spacing:.3px;margin:26px 0 16px;opacity:.95;min-height:20px;text-align:center}
+
+  .btn{border:0;cursor:pointer;background:var(--gold);color:#4a3200;font:500 15px 'Poppins';
+    padding:15px 34px;border-radius:999px;width:min(330px,88vw);
+    box-shadow:0 8px 0 -2px var(--gold-d),0 14px 30px rgba(0,0,0,.35);transition:transform .15s,filter .2s}
+  .btn:active{transform:translateY(3px)}
+  .btn:hover{filter:brightness(1.05)}
+  .btn[disabled]{opacity:.6;pointer-events:none}
+
+  /* ---------- envelope ---------- */
+  .stage{perspective:1200px}
+  .envelope{position:relative;width:min(320px,82vw);aspect-ratio:1.6;transition:transform .8s,opacity .6s}
+  .env-back{position:absolute;inset:0;background:var(--env-in);border-radius:6px}
+  .paper{position:absolute;left:6%;right:6%;top:6%;height:86%;background:#fbf8f1;border-radius:3px;
+    box-shadow:0 2px 6px rgba(0,0,0,.12);z-index:2;transition:transform 1s cubic-bezier(.5,0,.3,1);
+    background-image:repeating-linear-gradient(transparent 0 15px,rgba(0,0,0,.04) 15px 16px)}
+  .env-front{position:absolute;inset:0;z-index:3;border-radius:6px;background:var(--env);
+    clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+    box-shadow:inset 0 -6px 14px rgba(0,0,0,.05)}
+  .env-front::before,.env-front::after{content:"";position:absolute;inset:0}
+  .env-front::before{background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.07) 50%,transparent 50.6%)}
+  .env-front::after{background:linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.07) 50%,transparent 50.6%)}
+  .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:top;
+    transition:transform .7s ease-in-out,z-index 0s .35s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.12))}
+  .flap::before{content:"";position:absolute;inset:0;background:var(--env-shade);
+    clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+  .seal{position:absolute;left:50%;top:58%;width:54px;height:54px;transform:translate(-50%,-50%);z-index:6;
+    border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6f93,#e0245e 55%,#a8123f);
+    box-shadow:0 3px 8px rgba(120,0,30,.45),inset 0 0 0 5px rgba(255,255,255,.12);
+    display:grid;place-items:center;cursor:pointer;transition:transform .5s,opacity .5s}
+  .seal::after{content:"";width:30px;height:30px;border-radius:50%;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+  .seal span{position:absolute;font-size:15px;color:rgba(255,255,255,.75)}
+  .name-line{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);z-index:5;width:46%}
+  .name-line input{width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.35);background:transparent;outline:0;
+    text-align:center;font:600 20px 'Dancing Script';color:#6d6a72;padding:2px 0}
+  .stamp{position:absolute;right:5%;bottom:8%;width:34px;height:34px;border-radius:50%;z-index:5;
+    border:1.5px solid rgba(0,0,0,.18);display:grid;place-items:center;font-size:12px;color:rgba(0,0,0,.25)}
+
+  .envelope.open .flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .seal{transform:translate(-50%,-50%) scale(.4) rotate(40deg);opacity:0}
+  .envelope.rise .paper{transform:translateY(-62%)}
+  .envelope.away{transform:translateY(40px) scale(.9);opacity:0}
+
+  .swatches{display:flex;gap:16px;margin-bottom:28px}
+  .sw{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid transparent;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);transition:.2s}
+  .sw.on{border-color:#fff;transform:scale(1.12);box-shadow:0 0 0 3px rgba(255,255,255,.25),0 3px 10px rgba(0,0,0,.3)}
+
+  /* unfolding sheet */
+  .unfold{position:absolute;width:min(340px,86vw);aspect-ratio:1.05;background:#f7f3e8;border-radius:4px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);opacity:0;transform:scaleY(.1) translateY(40px);
+    transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .4s;pointer-events:none;
+    background-image:linear-gradient(transparent 49.5%,rgba(0,0,0,.08) 50%,transparent 50.5%)}
+  .unfold.show{opacity:1;transform:none}
+
+  /* ---------- letter ---------- */
+  .letter{width:min(400px,90vw);background:#f7f3e8;color:#3a3540;border-radius:10px;
+    padding:26px 24px 22px;box-shadow:0 22px 60px rgba(0,0,0,.45);position:relative;
+    background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:5px 5px;
+    transform:translateY(16px) scale(.97);transition:transform .7s cubic-bezier(.2,1.2,.4,1)}
+  .view.on .letter{transform:none}
+  .letter .dear{color:#d8476b;font:600 22px 'Dancing Script';margin-bottom:10px}
+  .letter .body{font:500 19px/1.55 'Dancing Script';outline:0;white-space:pre-wrap;min-height:120px;
+    max-height:44vh;overflow:auto}
+  .letter .sign{text-align:right;font:600 20px 'Dancing Script';margin-top:18px}
+  .letter .sign::before{content:"— ";color:#999}
+  .letter.classic .dear,.letter.classic .body,.letter.classic .sign{font-family:'Lora',serif;font-style:italic}
+  .letter.classic .body{font-size:15px;line-height:1.7;font-style:normal}
+  .letter.classic .dear{font-size:18px}.letter.classic .sign{font-size:16px}
+  .font-toggle{display:flex;gap:10px;margin:24px 0 22px}
+  .font-toggle button{border:0;cursor:pointer;padding:7px 16px;border-radius:999px;background:#fff;color:#555;
+    font:500 13px 'Poppins';box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .font-toggle button.on{background:var(--gold);color:#5a3d00}
+  .font-toggle button:first-child{font-family:'Dancing Script';font-size:16px}
+
+  /* ---------- galaxy ---------- */
+  #gx{position:fixed;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity 1s}
+  #gx.on{opacity:1}
+  #gview{justify-content:flex-end;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+  .tap-wrap{position:absolute;left:50%;top:70%;transform:translateX(-50%);text-align:center;transition:opacity .6s}
+  .tap-wrap small{display:block;font-size:11px;opacity:.75;margin-bottom:8px;letter-spacing:.4px}
+  .tap{border:0;cursor:pointer;background:#fff4f7;color:#b8476d;font:500 14px 'Poppins';padding:11px 30px;
+    border-radius:999px;box-shadow:0 0 0 6px rgba(255,190,215,.15),0 0 30px rgba(255,150,190,.6);
+    animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 12px rgba(255,190,215,.06),0 0 45px rgba(255,150,190,.85)}}
+  .her-name{font:400 clamp(36px,11vw,52px) 'Kaushan Script';text-shadow:0 0 18px rgba(255,190,220,.7);
+    opacity:0;transform:translateY(12px);transition:1.2s}
+  .caption{font:400 clamp(17px,5vw,21px) 'Kaushan Script';margin-top:4px;padding-bottom:6px;
+    opacity:0;transition:1s .2s;outline:0;text-align:center;min-width:60%}
+  .reveal .her-name{opacity:1;transform:none}
+  .reveal .caption{opacity:1}
+  .again{margin-top:14px;font-size:11px;opacity:0;transition:1s 1.2s;letter-spacing:.3px}
+  .reveal .again{opacity:.55}
+</style>
+</head>
+<body>
+
+
+<div id="snow"></div>
+<canvas id="gx"></canvas>
+
+<!-- ENVELOPE -->
+<section class="view on" id="envelope">
+  <h1 class="script">This letter is for…</h1>
+  <div class="stage">
+    <div class="envelope" id="env">
+      <div class="env-back"></div>
+      <div class="paper"></div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+      <div class="seal" id="seal" title="Open"><span>♥</span></div>
+      <div class="name-line"><input id="toName" value="Sewmie" readonly tabindex="-1" aria-label="Name" style="pointer-events:none"></div>
+    </div>
+  </div>
+  <div class="unfold" id="unfold"></div>
+  <p class="hint" id="envHint"></p>
+  <button class="btn" id="openBtn">Open the envelope →</button>
+</section>
+
+<!-- LETTER -->
+<section class="view" id="letter">
+  <article class="letter" id="letterCard">
+    <div class="dear">Dear <span id="dearName">Sewmie</span>,</div>
+    <div class="body" id="letterBody">Happy 25th Birthday! ❤️ Wishing you all the happiness in the world. No matter how life changes, you'll always have a special place in my heart and will always be my favourite person.
+Keep smiling, stay happy, and always be the wonderful person you are. ❤️✨</div>
+    <div class="sign">Thanuja</div>
+  </article>
+  <div class="font-toggle">
+    <button class="on" data-font="script">Script</button>
+    <button data-font="classic">Classic</button>
+  </div>
+  <button class="btn" id="toGalaxy">Next: the galaxy →</button>
+</section>
+
+<!-- GALAXY -->
+<section class="view" id="gview">
+  <div class="tap-wrap" id="tapWrap">
+    <button class="tap" id="tapBtn">Tap me</button>
+  </div>
+  <div id="revealBox" style="display:flex;flex-direction:column;align-items:center;width:min(420px,90vw)">
+    <div class="her-name" id="herName">Sewmie</div>
+    <div class="caption">Sending you lots of love! ❤️</div>
+  </div>
+</section>
+
+<script>
+/* ================= navigation ================= */
+const $ = s => document.querySelector(s);
+const views = {envelope:$('#envelope'), letter:$('#letter'), galaxy:$('#gview')};
+let current = 'envelope';
+function go(name){
+  if(name===current) return;
+  current = name;
+  Object.entries(views).forEach(([k,v])=>v.classList.toggle('on',k===name));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===name));
+  const isG = name==='galaxy';
+  document.body.classList.toggle('dark',isG);
+  $('#snow').style.opacity = isG ? 0 : 1;
+  $('#gx').classList.toggle('on',isG);
+  if(isG) Galaxy.start(); else Galaxy.stop();
+  if(name==='envelope') resetEnvelope();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ================= snow ================= */
+(function(){
+  const s = $('#snow');
+  for(let i=0;i<38;i++){
+    const e = document.createElement('i');
+    const flake = Math.random()<.35;
+    e.textContent = flake ? '❄' : '•';
+    e.style.left = Math.random()*100+'vw';
+    e.style.fontSize = (flake ? 8+Math.random()*7 : 4+Math.random()*5)+'px';
+    e.style.opacity = .35+Math.random()*.6;
+    e.style.setProperty('--dx',(Math.random()*60-30)+'px');
+    e.style.animationDuration = 9+Math.random()*12+'s';
+    e.style.animationDelay = -Math.random()*20+'s';
+    s.appendChild(e);
+  }
+})();
+
+/* ================= envelope ================= */
+const themes = [
+  {bg:'linear-gradient(135deg,#fff,#e9e6ef)', env:'#f3f1ec', shade:'#e2ded6', inside:'#d9d4ca'},
+  {bg:'linear-gradient(135deg,#6f8dff,#2d3fb0)', env:'#dfe6ff', shade:'#c8d3fb', inside:'#a9b8ef'},
+  {bg:'linear-gradient(135deg,#7fd3a0,#1f7a4c)', env:'#e2f4e8', shade:'#c9e8d4', inside:'#a9d6b9'},
+  {bg:'linear-gradient(135deg,#ff9d6c,#6b4bb8)', env:'#ffe7dc', shade:'#f7cfc0', inside:'#e3b2a3'},
+  {bg:'linear-gradient(135deg,#ffd94d,#f0a400)', env:'#fff3c9', shade:'#fbe4a0', inside:'#efd07c'},
+];
+if(false) themes.forEach((t,i)=>{
+  const d = document.createElement('div');
+  d.className = 'sw'+(i===0?' on':''); d.style.background = t.bg;
+  d.onclick = ()=>{
+    sw.querySelectorAll('.sw').forEach(x=>x.classList.remove('on')); d.classList.add('on');
+    const r = document.documentElement.style;
+    r.setProperty('--env',t.env); r.setProperty('--env-shade',t.shade); r.setProperty('--env-in',t.inside);
+  };
+  sw.appendChild(d);
+});
+
+const env = $('#env'), unfold = $('#unfold'), hint = $('#envHint'), openBtn = $('#openBtn');
+let opening = false;
+function syncName(){
+  const n = $('#toName').value.trim() || 'my love';
+  $('#dearName').textContent = n; $('#herName').textContent = n;
+  document.title = 'A letter for ' + n + ' 💌';
+}
+$('#toName').addEventListener('input',syncName);
+function openEnvelope(){
+  if(opening) return; opening = true; syncName();
+  openBtn.disabled = true; hint.textContent = 'opening…';
+  env.classList.add('open');
+  setTimeout(()=>env.classList.add('rise'),650);
+  setTimeout(()=>{env.classList.add('away'); unfold.classList.add('show');},1750);
+  setTimeout(()=>go('letter'),2700);
+}
+function resetEnvelope(){
+  opening = false; openBtn.disabled = false;
+  hint.textContent = '';
+  env.className = 'envelope'; unfold.classList.remove('show');
+}
+openBtn.onclick = openEnvelope; $('#seal').onclick = openEnvelope;
+
+/* ================= letter ================= */
+document.querySelectorAll('.font-toggle button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.font-toggle button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#letterCard').classList.toggle('classic',b.dataset.font==='classic');
+});
+$('#toGalaxy').onclick = ()=>go('galaxy');
+
+/* ================= galaxy → photo ================= */
+const Galaxy = (()=>{
+  const cv = $('#gx'), ctx = cv.getContext('2d');
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  const COLS = 216, ROWS = 384, N = COLS*ROWS;      // photo is 9:16
+  const gR = new Float32Array(N), gT = new Float32Array(N), gY = new Float32Array(N);
+  const gc = new Uint8Array(N*3), pc = new Uint8Array(N*3), pa = new Float32Array(N);
+  const delay = new Float32Array(N), tx = new Float32Array(N), ty = new Float32Array(N), ph = new Float32Array(N);
+  let W=0,H=0,dpr=1,img=null,buf=null,photoReady=false,running=false,raf=0;
+  let dens=1, sharp=null, rect={x:0,y:0,w:0,h:0}, reveal=0;
+  let phase='galaxy', spin=0, spinV=.12, tilt=1.18, morph=0, last=0, phaseT=0;
+
+  const rnd = Math.random;
+  const gauss = ()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+
+  // galaxy shape (independent of screen)
+  for(let i=0;i<N;i++){
+    const arms=3, arm=i%arms;
+    let r = Math.pow(rnd(),1.35);
+    const disk = rnd()<.12;
+    const spread = (.42*(1-r)+.16)*gauss();
+    gR[i] = r;
+    gT[i] = disk ? rnd()*Math.PI*2 : arm*2*Math.PI/arms + r*5.2 + spread;
+    gY[i] = gauss()*.03*(1-r*.7);
+    // colour: white-pink core → pink arms → lavender rim
+    const c = r<.12 ? [255,236,242] : r<.6 ? [246,158,186] : [214,150,214];
+    const k = .75+rnd()*.25;
+    gc[i*3]=c[0]*k; gc[i*3+1]=c[1]*k; gc[i*3+2]=c[2]*k;
+    delay[i] = rnd()*.45 + r*.25;
+    ph[i] = rnd()*Math.PI*2;
+  }
+
+  // sample the photo into the same particle set
+  const im = new Image();
+  im.onload = ()=>{
+    const c = document.createElement('canvas'); c.width=COLS; c.height=ROWS;
+    const x = c.getContext('2d');
+    // cover-crop to 3:4
+    const ar = im.width/im.height, tar = COLS/ROWS;
+    let sw=im.width, sh=im.height, sx=0, sy=0;
+    if(ar>tar){sw=im.height*tar; sx=(im.width-sw)/2}else{sh=im.width/tar; sy=(im.height-sh)/2}
+    // zoom in on the two of us
+    const z=.68; sx+=sw*(1-z)*.5; sy+=sh*(1-z)*.82; sw*=z; sh*=z;
+    x.drawImage(im,sx,sy,sw,sh,0,0,COLS,ROWS);
+    const d = x.getImageData(0,0,COLS,ROWS).data;
+    for(let i=0;i<N;i++){
+      const C=v=>Math.max(0,Math.min(255,(v-128)*1.18+122));
+      const r=C(d[i*4]),g=C(d[i*4+1]),b=C(d[i*4+2]);
+      const L = (.3*r+.59*g+.11*b)/255;
+      // warm, slightly creamy tone like old film
+      const m=.12;
+      pc[i*3]  = Math.min(255,(r*(1-m)+255*L*m)*1.08);
+      pc[i*3+1]= Math.min(255,(g*(1-m)+238*L*m)*1.04);
+      pc[i*3+2]= Math.min(255,(b*(1-m)+215*L*m));
+      const u=(i%COLS)/COLS, v=((i/COLS)|0)/ROWS;
+      const edge=Math.min(u,1-u,(v)*9/16,(1-v)*9/16), vig=Math.min(1,edge/.07);
+      pa[i] = vig*vig*(3-2*vig);
+    }
+    photoReady = true;
+  };
+  im.src = 'photo.jpg';
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1,2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    off.width = W; off.height = H;
+    img = octx.createImageData(W,H); buf = img.data;
+    const pw = Math.min(W*.9,(H*.68)*9/16), phh = pw*16/9;
+    const left = (W-pw)/2, top = Math.max(60,H*.43 - phh/2);
+    rect={x:left,y:top,w:pw,h:phh}; dens=(pw/COLS)*(phh/ROWS);
+    for(let i=0;i<N;i++){
+      tx[i] = left + ((i%COLS)+.5)/COLS*pw;
+      ty[i] = top + (((i/COLS)|0)+.5)/ROWS*phh;
+    }
+    ctx.fillStyle='#05030a'; ctx.fillRect(0,0,cv.width,cv.height);
+  }
+  addEventListener('resize',()=>{ if(running) resize(); });
+
+  const ease = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+  function frame(now){
+    if(!running) return;
+    const dt = Math.min(.05,(now-last)/1000||0); last = now; phaseT += dt;
+
+    if(phase==='spin'){
+      spinV = Math.min(spinV + dt*3.2, 7);
+      tilt += (0 - tilt)*Math.min(1,dt*1.6);
+      if(phaseT>2.2 && photoReady){ phase='morph'; phaseT=0; }
+    } else if(phase==='morph'){
+      spinV += (0.4-spinV)*Math.min(1,dt*1.5);
+      morph = Math.min(1, morph + dt/2.8);
+      if(morph>=1){ phase='photo'; phaseT=0; $('#revealBox').classList.add('reveal'); }
+    } else if(phase==='scatter'){
+      morph = Math.max(0, morph - dt/1.4);
+      spinV += (2-spinV)*Math.min(1,dt*2);
+      if(morph<=0){ phase='spin'; phaseT=0; }
+    } else if(phase==='galaxy'){
+      spinV += (.12-spinV)*Math.min(1,dt);
+      tilt += (1.18-tilt)*Math.min(1,dt);
+    }
+    spin += spinV*dt;
+    const want = phase==='photo' ? 1 : 0;
+    reveal += (want-reveal)*Math.min(1,dt*(want?1.1:4));
+
+    // trails: longer when spinning fast
+    const trail = phase==='photo' ? 1 : phase==='galaxy' ? .45 : .2;
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle=`rgba(5,3,10,${trail})`; ctx.fillRect(0,0,cv.width,cv.height);
+
+    buf.fill(0);
+    const cx=W/2, cy=H*.43, R=Math.min(W*.47,H*.42), ct=Math.cos(tilt), st=Math.sin(tilt), f=2.6;
+    const t=now/1000;
+    for(let i=0;i<N;i++){
+      const a = gT[i]+spin, r=gR[i];
+      const x3=r*Math.cos(a), z3=r*Math.sin(a), y3=gY[i];
+      const yy=z3*ct - y3*st, zz=z3*st + y3*ct;
+      const p=f/(f+zz);
+      let sx=cx+x3*R*p, sy=cy+yy*R*p;
+      let cr=gc[i*3], cg=gc[i*3+1], cb=gc[i*3+2], al=r<.15?.35+r*3:.85;
+      if(morph>0){
+        let k=(morph-delay[i]*.6)/(1-.6*.7); k=k<0?0:k>1?1:ease(k);
+        if(k>0){
+          const jx = 0;
+          sx += (tx[i]+jx-sx)*k; sy += (ty[i]-sy)*k;
+          cr += (pc[i*3]-cr)*k; cg += (pc[i*3+1]-cg)*k; cb += (pc[i*3+2]-cb)*k;
+          al += (pa[i]*dens-al)*k;
+        }
+      }
+      const ix=sx|0, iy=sy|0;
+      if(ix<0||iy<0||ix>=W-2||iy>=H-1) continue;
+      const fx=sx-ix, fy=sy-iy;
+      const rr=cr*al, gg=cg*al, bb=cb*al;
+      let w, o=(iy*W+ix)*4;
+      w=(1-fx)*(1-fy); buf[o]+=rr*w; buf[o+1]+=gg*w; buf[o+2]+=bb*w; buf[o+3]=255;
+      w=fx*(1-fy);     buf[o+4]+=rr*w; buf[o+5]+=gg*w; buf[o+6]+=bb*w; buf[o+7]=255;
+      o+=W*4;
+      w=(1-fx)*fy;     buf[o]+=rr*w; buf[o+1]+=gg*w; buf[o+2]+=bb*w; buf[o+3]=255;
+      w=fx*fy;         buf[o+4]+=rr*w; buf[o+5]+=gg*w; buf[o+6]+=bb*w; buf[o+7]=255;
+      if(morph<1){ // light horizontal streak while flying
+        const sk=.5*(1-morph); o-=W*4; buf[o+8]+=rr*sk; buf[o+9]+=gg*sk; buf[o+10]+=bb*sk; buf[o+11]=255;
+      }
+    }
+    octx.putImageData(img,0,0);
+    ctx.globalCompositeOperation='lighter';
+    ctx.drawImage(off,0,0,cv.width,cv.height);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start(){
+    if(running) return; running=true; resize();
+    phase='galaxy'; morph=0; reveal=0; spinV=.12; tilt=1.18; phaseT=0;
+    $('#tapWrap').style.opacity=1; $('#tapWrap').style.pointerEvents='auto';
+    $('#revealBox').classList.remove('reveal');
+    last=performance.now(); raf=requestAnimationFrame(frame);
+  }
+  function stop(){ running=false; cancelAnimationFrame(raf); }
+  function tap(){
+    if(phase==='galaxy'){
+      phase='spin'; phaseT=0;
+      $('#tapWrap').style.opacity=0; $('#tapWrap').style.pointerEvents='none';
+    } else if(phase==='photo'){
+      phase='scatter'; phaseT=0; $('#revealBox').classList.remove('reveal');
+    }
+  }
+  return {start,stop,tap,get phase(){return phase}};
+})();
+$('#tapBtn').onclick = Galaxy.tap;
+$('#gview').addEventListener('click',e=>{ if(Galaxy.phase==='photo' && !e.target.closest('.caption')) Galaxy.tap(); });
+</script>
+</body>
+</html>
